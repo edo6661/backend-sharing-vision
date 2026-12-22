@@ -1,0 +1,8 @@
+*.exe
+*.test
+*.out
+bin/
+dist/
+.env
+.env.prod
+.DS_Store
