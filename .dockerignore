@@ -1,0 +1,13 @@
+.git
+.github
+.env
+.env.*
+bin/
+dist/
+*.exe
+*.test
+*.out
+postman/
+README.md
+docker-compose*.yml
+.DS_Store
