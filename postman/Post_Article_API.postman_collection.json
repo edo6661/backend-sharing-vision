@@ -1,0 +1,148 @@
+{
+  "info": {
+    "name": "Post Article API",
+    "description": "REST API collection for managing articles with pagination, validation, and status filtering (publish, draft, thrash).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Article",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Building Modular Backend Services in Go\",\n  \"content\": \"Designing maintainable backend services in Go starts with clear separation of concerns between transport handlers, business validation logic, and database repositories. By isolating each layer behind clean interfaces, teams can verify behavior quickly with unit tests, keep HTTP routing predictable, and evolve persistence implementations without breaking API contracts.\",\n  \"category\": \"Backend\",\n  \"status\": \"publish\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/article/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "article",
+            ""
+          ]
+        },
+        "description": "Creates a new article. Validations: title >= 20 chars, content >= 200 chars, category >= 3 chars, status in [publish, draft, thrash]. Returns 201 Created with {}."
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Articles (Pagination)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/article/10/0",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "article",
+            "10",
+            "0"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "publish",
+              "disabled": true,
+              "description": "Optional status filter: publish, draft, or thrash"
+            }
+          ]
+        },
+        "description": "Returns paginated articles with X-Total-Count response header. Supports optional ?status=publish|draft|thrash query parameter."
+      },
+      "response": []
+    },
+    {
+      "name": "Get Article by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/article/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "article",
+            "1"
+          ]
+        },
+        "description": "Retrieves a single article by its numeric ID. Returns 404 Not Found if the article does not exist."
+      },
+      "response": []
+    },
+    {
+      "name": "Update Article by ID",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated Modular Backend Services in Go\",\n  \"content\": \"Updating existing articles requires the same strict input validation applied during creation. Clear separation between HTTP parsing, domain validation, and database persistence ensures that partial or malformed payloads are rejected early with structured field-level error messages while valid updates persist reliably.\",\n  \"category\": \"Engineering\",\n  \"status\": \"draft\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/article/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "article",
+            "1"
+          ]
+        },
+        "description": "Updates an existing article by ID. Also supports PATCH and POST on /article/:id. Returns 200 OK with {}."
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Article by ID",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/article/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "article",
+            "1"
+          ]
+        },
+        "description": "Permanently deletes an article by ID. Returns 200 OK with {} or 404 Not Found if the ID does not exist."
+      },
+      "response": []
+    }
+  ]
+}

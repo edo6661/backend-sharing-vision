@@ -11,7 +11,10 @@ import (
 
 	"github.com/edo6661/backend-sharing-vision/internal/config"
 	"github.com/edo6661/backend-sharing-vision/internal/database"
-	"github.com/gin-gonic/gin"
+	"github.com/edo6661/backend-sharing-vision/internal/handler"
+	"github.com/edo6661/backend-sharing-vision/internal/repository"
+	"github.com/edo6661/backend-sharing-vision/internal/router"
+	"github.com/edo6661/backend-sharing-vision/internal/service"
 	"gorm.io/gorm"
 )
 
@@ -24,24 +27,15 @@ func main() {
 		log.Printf("database connection skipped: %v", err)
 	}
 
-	router := gin.Default()
-	router.GET("/health", func(c *gin.Context) {
-		dbStatus := "disconnected"
-		if db != nil {
-			if sqlDB, sqlErr := db.DB(); sqlErr == nil && sqlDB.Ping() == nil {
-				dbStatus = "connected"
-			}
-		}
+	postRepo := repository.NewPostRepository(db)
+	postService := service.NewPostService(postRepo)
+	postHandler := handler.NewPostHandler(postService)
 
-		c.JSON(http.StatusOK, gin.H{
-			"status":   "ok",
-			"database": dbStatus,
-		})
-	})
+	engine := router.New(cfg, db, postHandler)
 
 	srv := &http.Server{
 		Addr:              ":" + cfg.AppPort,
-		Handler:           router,
+		Handler:           engine,
 		ReadHeaderTimeout: 10 * time.Second,
 	}
 
