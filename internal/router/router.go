@@ -31,6 +31,7 @@ func New(cfg *config.Config, db *gorm.DB, postHandler *handler.PostHandler) *gin
 
 		c.JSON(http.StatusOK, gin.H{
 			"status":   "ok",
+			"service":  "post-article-api",
 			"database": dbStatus,
 		})
 	})

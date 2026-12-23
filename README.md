@@ -27,7 +27,9 @@ RESTful API service for managing articles with MySQL persistence, input validati
 │   └── service/
 ├── migrations/
 │   ├── 000001_create_posts_table.up.sql
-│   └── 000001_create_posts_table.down.sql
+│   ├── 000001_create_posts_table.down.sql
+│   ├── 000002_seed_posts.up.sql
+│   └── 000002_seed_posts.down.sql
 ├── postman/
 │   └── Post_Article_API.postman_collection.json
 ├── .env.example
@@ -66,7 +68,7 @@ On startup, the service automatically ensures the `article` database exists and 
 
 ## Database Schema & Migration
 
-Migrations live in `migrations/` and create the `posts` table:
+Migrations live in `migrations/`, creating the `posts` table and seeding sample articles when the table is empty:
 
 | Column | Type | Constraints |
 | :--- | :--- | :--- |
