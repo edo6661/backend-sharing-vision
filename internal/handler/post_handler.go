@@ -21,7 +21,7 @@ func NewPostHandler(svc service.PostService) *PostHandler {
 func (h *PostHandler) Create(c *gin.Context) {
 	var req models.ArticleRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid request body"})
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid request body."})
 		return
 	}
 
@@ -43,21 +43,21 @@ func (h *PostHandler) List(c *gin.Context) {
 
 	limit, err := strconv.Atoi(limitParam)
 	if err != nil {
-		fields["limit"] = "limit must be a valid integer"
+		fields["limit"] = "Limit must be a valid integer."
 	} else if limit <= 0 {
-		fields["limit"] = "limit must be greater than 0"
+		fields["limit"] = "Limit must be greater than 0."
 	}
 
 	offset, err := strconv.Atoi(c.Param("offset"))
 	if err != nil {
-		fields["offset"] = "offset must be a valid integer"
+		fields["offset"] = "Offset must be a valid integer."
 	} else if offset < 0 {
-		fields["offset"] = "offset must be greater than or equal to 0"
+		fields["offset"] = "Offset must be 0 or greater."
 	}
 
 	if len(fields) > 0 {
 		c.JSON(http.StatusBadRequest, gin.H{
-			"error":  "validation failed",
+			"error":  "Validation failed.",
 			"errors": fields,
 		})
 		return
@@ -101,7 +101,7 @@ func (h *PostHandler) Update(c *gin.Context) {
 
 	var req models.ArticleRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid request body"})
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid request body."})
 		return
 	}
 
@@ -131,9 +131,9 @@ func parsePositiveID(c *gin.Context) (int, bool) {
 	id, err := strconv.Atoi(c.Param("id"))
 	if err != nil || id <= 0 {
 		c.JSON(http.StatusBadRequest, gin.H{
-			"error": "validation failed",
+			"error": "Validation failed.",
 			"errors": gin.H{
-				"id": "id must be a positive integer",
+				"id": "Invalid article ID.",
 			},
 		})
 		return 0, false
@@ -145,21 +145,21 @@ func handleServiceError(c *gin.Context, err error) {
 	var valErr *service.ValidationError
 	if errors.As(err, &valErr) {
 		c.JSON(http.StatusBadRequest, gin.H{
-			"error":  "validation failed",
+			"error":  "Validation failed.",
 			"errors": valErr.Fields,
 		})
 		return
 	}
 
 	if errors.Is(err, service.ErrPostNotFound) {
-		c.JSON(http.StatusNotFound, gin.H{"error": "article not found"})
+		c.JSON(http.StatusNotFound, gin.H{"error": "Article not found."})
 		return
 	}
 
 	if errors.Is(err, service.ErrDatabaseUnavailable) {
-		c.JSON(http.StatusServiceUnavailable, gin.H{"error": "database unavailable"})
+		c.JSON(http.StatusServiceUnavailable, gin.H{"error": "Database is currently unavailable."})
 		return
 	}
 
-	c.JSON(http.StatusInternalServerError, gin.H{"error": "internal server error"})
+	c.JSON(http.StatusInternalServerError, gin.H{"error": "Internal server error."})
 }

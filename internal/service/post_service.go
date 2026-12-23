@@ -32,7 +32,7 @@ type ValidationError struct {
 }
 
 func (e *ValidationError) Error() string {
-	return "validation failed"
+	return "Validation failed."
 }
 
 type PostService interface {
@@ -70,13 +70,13 @@ func (s *postService) Create(ctx context.Context, req models.ArticleRequest) err
 func (s *postService) List(ctx context.Context, limit, offset int, status string) ([]models.ArticleResponse, int64, error) {
 	fields := make(map[string]string)
 	if limit <= 0 {
-		fields["limit"] = "limit must be greater than 0"
+		fields["limit"] = "Limit must be greater than 0."
 	}
 	if offset < 0 {
-		fields["offset"] = "offset must be greater than or equal to 0"
+		fields["offset"] = "Offset must be 0 or greater."
 	}
 	if status != "" && !isValidStatus(status) {
-		fields["status"] = "status must be one of: publish, draft, thrash"
+		fields["status"] = "Status must be publish, draft, or thrash."
 	}
 	if len(fields) > 0 {
 		return nil, 0, &ValidationError{Fields: fields}
@@ -158,33 +158,33 @@ func validateArticleRequest(req models.ArticleRequest) (models.ArticleRequest, m
 
 	titleLen := utf8.RuneCountInString(title)
 	if titleLen == 0 {
-		fields["title"] = "title is required"
+		fields["title"] = "Title is required."
 	} else if titleLen < minTitleLength {
-		fields["title"] = "title must be at least 20 characters"
+		fields["title"] = "Title must be at least 20 characters."
 	} else if titleLen > maxTitleLength {
-		fields["title"] = "title must be at most 200 characters"
+		fields["title"] = "Title must be at most 200 characters."
 	}
 
 	contentLen := utf8.RuneCountInString(content)
 	if contentLen == 0 {
-		fields["content"] = "content is required"
+		fields["content"] = "Content is required."
 	} else if contentLen < minContentLength {
-		fields["content"] = "content must be at least 200 characters"
+		fields["content"] = "Content must be at least 200 characters."
 	}
 
 	categoryLen := utf8.RuneCountInString(category)
 	if categoryLen == 0 {
-		fields["category"] = "category is required"
+		fields["category"] = "Category is required."
 	} else if categoryLen < minCategoryLength {
-		fields["category"] = "category must be at least 3 characters"
+		fields["category"] = "Category must be at least 3 characters."
 	} else if categoryLen > maxCategoryLength {
-		fields["category"] = "category must be at most 100 characters"
+		fields["category"] = "Category must be at most 100 characters."
 	}
 
 	if strings.TrimSpace(status) == "" {
-		fields["status"] = "status is required"
+		fields["status"] = "Status is required."
 	} else if !isValidStatus(status) {
-		fields["status"] = "status must be one of: publish, draft, thrash"
+		fields["status"] = "Status must be publish, draft, or thrash."
 	}
 
 	return models.ArticleRequest{
